@@ -192,7 +192,7 @@ TEMPLATE = r"""<!DOCTYPE html>
      network. The question is concentration: close the busiest airports one at a time and watch the graph break
      into pieces.</p>
   <p class="src">Data: OpenFlights airports and routes dump, ODbL 1.0. Routes last updated <strong>June 2014</strong>;
-     files downloaded 21 December 2026 (routes.dat sha256 <span id="meta-snap"></span>). Routes are undirected and
+     files downloaded <span id="meta-built"></span> (routes.dat sha256 <span id="meta-snap"></span>). Routes are undirected and
      direct-only; codeshares and multi-leg trips are not counted. Every count below describes that 2014 snapshot.</p>
 
   <div class="kpis" id="kpis"></div>
@@ -413,7 +413,8 @@ function render() {
 
 function init() {
   document.getElementById("meta-snap").textContent = DATA.meta.snapshot["routes.dat"];
-  document.getElementById("meta-built").textContent = DATA.meta.built;
+  const built = new Date(DATA.meta.built + "T00:00:00Z");
+  document.getElementById("meta-built").textContent = built.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const s = document.getElementById("ctl-k");
   s.addEventListener("input", () => { state.k = Number(s.value); render(); });
   render();
