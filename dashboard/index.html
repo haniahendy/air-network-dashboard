@@ -34,11 +34,12 @@
 <div class="wrap">
   <h1>The world's air network: how much rests on a few airports?</h1>
   <p class="sub">Every direct scheduled route in the OpenFlights database, as one network: 3,214 airports joined by
-     direct flights. The question is concentration. Close the busiest airports one at a time and watch the network
-     break into pieces.</p>
-  <p class="src">Data: OpenFlights airports and routes dump, ODbL 1.0, snapshot <span id="meta-snap"></span>,
-     pulled <span id="meta-built"></span>. Routes are undirected and direct-only; codeshares and multi-leg trips are
-     not counted.</p>
+     direct flights. This is the routes file as it stood in <strong>June 2014</strong>, its last update, not today's
+     network. The question is concentration: close the busiest airports one at a time and watch the graph break
+     into pieces.</p>
+  <p class="src">Data: OpenFlights airports and routes dump, ODbL 1.0. Routes last updated <strong>June 2014</strong>;
+     files downloaded 21 December 2026 (routes.dat sha256 <span id="meta-snap"></span>). Routes are undirected and
+     direct-only; codeshares and multi-leg trips are not counted. Every count below describes that 2014 snapshot.</p>
 
   <div class="kpis" id="kpis"></div>
 
@@ -59,8 +60,9 @@
   <div class="grid2">
     <div class="panel">
       <h2>What closing hubs does to connectivity</h2>
-      <p class="cap">Share of the surviving airports that are still reachable from the largest one, as the busiest
-         airports are removed one by one.</p>
+      <p class="cap">Share of the surviving airports still reachable from the largest one, as the busiest airports
+         are removed one by one. A static-graph experiment on the June 2014 snapshot, not a forecast of what a real
+         disruption would do: real networks reroute.</p>
       <div id="fig-curve" style="height:330px"></div>
     </div>
     <div class="panel">
@@ -85,8 +87,9 @@
   </div>
 
   <footer>
-    Built by Hania Khaled. Data: OpenFlights (ODbL 1.0). Code: MIT. Closing an airport here is a thought experiment
-    on a static snapshot: it ignores rerouting, which is exactly what a real network does.
+    Built by Hania Khaled. Data: OpenFlights (ODbL 1.0), routes last updated June 2014, files downloaded
+    21 December 2026. Code: MIT. This is a static-graph experiment on that snapshot, not a forecast: closing an
+    airport here ignores rerouting, which is exactly what a real network does.
   </footer>
 </div>
 
@@ -3750,7 +3753,7 @@ function kpis() {
   const cards = [
     ["Airports", m.airports.toLocaleString(), "with at least one direct route"],
     ["Direct routes", m.routes.toLocaleString(), "undirected, in the snapshot"],
-    ["Countries", m.countries.toString(), "with at least one airport"],
+    ["Countries &amp; territories", m.countries.toString(), "with at least one airport"],
     ["Largest cluster", (cur.share * 100).toFixed(1) + "%", cur.largest.toLocaleString() + " airports still connected"],
     ["Stranded airports", cur.orphans.toString(), "lost every direct route"],
     ["Busiest airport", DATA.top[0].iata, DATA.top[0].city + " · " + DATA.top[0].routes + " direct partners"]
